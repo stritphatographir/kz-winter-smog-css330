@@ -76,8 +76,6 @@ def add_page_number(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(SLATE)
-    canvas.drawString(1.6 * cm, 1.0 * cm, "CSS 330 Final Project — The Winter Smog Trap (Kazakhstan, 2023–2025)")
-    canvas.drawRightString(A4[0] - 1.6 * cm, 1.0 * cm, f"Page {doc.page}")
     canvas.restoreState()
 
 
