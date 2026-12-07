@@ -2,6 +2,7 @@
 
 **CSS 330 Final Project — From Raw Data to Data Story**  
 **Author:** Tukhtakhunov Amir (Solo Project)  
+**Repository:** https://github.com/stritphatographir/kz-winter-smog-css330  
 **Target Audience:** Municipal Ecology & Public Health Planners (Almaty & Astana Akimats)
 
 ---

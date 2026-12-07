@@ -278,7 +278,7 @@ def main():
         "• <b>Open-Meteo Air Quality API</b> (Copernicus CAMS atmospheric reanalysis), https://air-quality-api.open-meteo.com — License: CC-BY 4.0.<br/>"
         "• <b>Open-Meteo Historical Weather Archive API</b> (ECMWF ERA5 reanalysis), https://archive-api.open-meteo.com — License: CC-BY 4.0.<br/>"
         "• <b>World Bank Open Data API v2</b> (WDI indicators EN.ATM.PM25.MC.M3, EG.ELC.COAL.ZS, SP.URB.TOTL.IN.ZS, NY.GDP.PCAP.CD, EG.FEC.RNEW.ZS), https://api.worldbank.org/v2/ — License: CC-BY 4.0.<br/>"
-        "• <b>Dashboard &amp; code:</b> Tableau .twbx with 2 dashboards (overview: KPIs, filters, click-to-filter; alert simulator: threshold slider, live recall/precision, map). ./run_all.sh rebuilds all from src/01–10.",
+        "• <b>Dashboard &amp; code:</b> Tableau .twbx with 2 dashboards (overview: KPIs, filters, click-to-filter; alert simulator: threshold slider, live recall/precision, map). Code: github.com/stritphatographir/kz-winter-smog-css330 (./run_all.sh rebuilds all).",
         styles["body"],
     ))
 

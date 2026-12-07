@@ -387,7 +387,7 @@ def main():
 
     ft = s14.shapes.add_textbox(Inches(0.7), Inches(6.9), Inches(11.9), Inches(0.4))
     fp = ft.text_frame.paragraphs[0]
-    fp.text = "Thank you! Questions?  |  Reproducible Repo + Tableau Workbook + Executed Notebook Ready"
+    fp.text = "Thank you! Questions?  |  Code: github.com/stritphatographir/kz-winter-smog-css330"
     fp.font.size = Pt(12)
     fp.font.color.rgb = RGBColor(148, 163, 184)
     set_notes(s14, "[14:00–15:00] To close, four concrete actions for city ecology planners: prioritize coal-to-gas in low-wind mountain basins like Almaty first; deploy our 24-hour early-warning ML model with a calibrated 28 microgram threshold; tailor dust vs. heating policies by region; and calibrate reanalysis forecasts with local ground sensors. Thank you—I am ready for your questions!")
