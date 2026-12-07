@@ -324,6 +324,29 @@ def main():
         "kaz_ren_y": str(int(kaz["renewable_energy_pct_year"])),
         "kaz_gdp": n(kaz["gdp_per_capita_usd"]),
     }
+    # ---- extra tokens for the story deck
+    import base64, io
+    from PIL import Image
+    def img_uri(path, max_w=1600):
+        im = Image.open(path).convert("RGB")
+        if im.width > max_w:
+            im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=86, optimize=True)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    wk_max = max(wk["weekday_mean"], wk["weekend_mean"])
+    alm_heat_so2 = daily[(daily["city"] == "Almaty") & (daily["is_heating_season"] == 1)]["so2_mean"].mean()
+    T.update({
+        "alm_ast_x": f(cs["Almaty"]["pm25_mean"] / cs["Astana"]["pm25_mean"], 1),
+        "chi_stat": f(chi["chi2_stat"], 2),
+        "wk_day_h": f(wk["weekday_mean"] / wk_max * 100, 2),
+        "wk_end_h": f(wk["weekend_mean"] / wk_max * 100, 2),
+        "ukg_mean": f(cs["Ust-Kamenogorsk"]["pm25_mean"], 2),
+        "alm_so2_heat": f(alm_heat_so2, 1),
+        "alm_wind_all": f(cs["Almaty"]["wind_ms_mean"], 2),
+        "img_d1": img_uri(ROOT / "figures" / "tableau_dashboard1_executive_overview.png"),
+        "img_d2": img_uri(ROOT / "figures" / "tableau_dashboard2_alert_simulator_map.png"),
+        "vid_demo": "data:video/mp4;base64," + base64.b64encode((ROOT / "dashboard" / "kz_winter_smog_tableau_demo.mp4").read_bytes()).decode(),
+    })
     for c in city_order:
         T[f"anom_{c}"] = n(next(r["anomaly_days"] for r in iso["by_city"] if r["city"] == c))
 
