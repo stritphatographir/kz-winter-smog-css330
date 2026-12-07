@@ -42,6 +42,7 @@ All raw datasets were fetched live from public APIs and stored unmodified in `da
 | **Presentation Slides (PPTX + HTML)** | `slides/CSS330_Defence_Presentation.pptx` & `slides/CSS330_Interactive_Presentation.html` (live animated keynote) |
 | **Defence Script & 18 Q&As** | `slides/DEFENCE_SCRIPT_AND_QA.md` |
 | **Tableau build notes (fields, shelves, why)** | `dashboard/TABLEAU_BUILD_NOTES.md` |
+| **Dashboard demo video (84 s, captions)** | `dashboard/kz_winter_smog_tableau_demo.mp4` |
 
 ### Tableau dashboards
 

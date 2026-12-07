@@ -629,7 +629,9 @@ def main():
                         "weight": 1,
                         "children": [
                             kpi_row(kpi_names),
-                            {"type": "container", "direction": "horizontal", "weight": 1,
+                            # Fixed height: without it Tableau re-sizes the rows when a filter
+                            # removes marks, and the layout jumps on every click.
+                            {"type": "container", "direction": "horizontal", "fixed_size": 320,
                              "children": [sheet(ws_city, weight=2), sheet(ws_heat, weight=3)]},
                             {"type": "container", "direction": "horizontal", "weight": 1,
                              "children": [sheet(ws_wind, weight=2), sheet(ws_so2, weight=3)]},
@@ -677,7 +679,7 @@ def main():
                         "children": [
                             kpi_row(alert_names),
                             sheet(ws_fcst, weight=1),
-                            {"type": "container", "direction": "horizontal", "weight": 1,
+                            {"type": "container", "direction": "horizontal", "fixed_size": 290,
                              "children": [sheet(ws_map, weight=1), sheet(ws_out, weight=1)]},
                         ],
                     },
