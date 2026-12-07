@@ -1,0 +1,63 @@
+{
+  "fetched_at_utc": "2026-12-07T17:43:47.435750+00:00",
+  "date_range": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "cities": [
+    "Almaty",
+    "Astana",
+    "Shymkent",
+    "Karaganda",
+    "Ust-Kamenogorsk",
+    "Aktobe"
+  ],
+  "sources": [
+    {
+      "name": "Open-Meteo Air Quality API (Copernicus CAMS)",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "license": "CC-BY 4.0",
+      "records_per_city": {
+        "Almaty": 26304,
+        "Astana": 26304,
+        "Shymkent": 26304,
+        "Karaganda": 26304,
+        "Ust-Kamenogorsk": 26304,
+        "Aktobe": 26304
+      }
+    },
+    {
+      "name": "Open-Meteo Historical Weather Archive API (ECMWF ERA5)",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "license": "CC-BY 4.0",
+      "records_per_city": {
+        "Almaty": 26304,
+        "Astana": 26304,
+        "Shymkent": 26304,
+        "Karaganda": 26304,
+        "Ust-Kamenogorsk": 26304,
+        "Aktobe": 26304
+      }
+    },
+    {
+      "name": "World Bank Open Data API v2",
+      "url": "https://api.worldbank.org/v2/",
+      "license": "CC-BY 4.0",
+      "indicators": [
+        "EN.ATM.PM25.MC.M3",
+        "EG.ELC.COAL.ZS",
+        "SP.URB.TOTL.IN.ZS",
+        "NY.GDP.PCAP.CD",
+        "EG.FEC.RNEW.ZS"
+      ],
+      "countries": [
+        "KAZ",
+        "UZB",
+        "KGZ",
+        "POL",
+        "DEU",
+        "NOR"
+      ]
+    }
+  ]
+}

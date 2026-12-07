@@ -1,0 +1,263 @@
+{
+  "air_quality_raw": {
+    "source": "Open-Meteo Air Quality (CAMS)",
+    "raw_rows": 157824,
+    "raw_columns": [
+      "timestamp_utc",
+      "pm10",
+      "pm2_5",
+      "carbon_monoxide",
+      "nitrogen_dioxide",
+      "sulphur_dioxide",
+      "ozone",
+      "dust",
+      "european_aqi",
+      "city",
+      "elevation_m"
+    ],
+    "duplicate_city_timestamp_rows": 0,
+    "missing_values_by_column": {},
+    "city_metadata": [
+      {
+        "city": "Almaty",
+        "region": "South-East",
+        "lat": 43.2389,
+        "lon": 76.8897,
+        "population_m": 2.23,
+        "topography": "Mountain Basin",
+        "heating_fuel": "Coal CHP + Private Coal/Gas",
+        "elevation_m": 817.0,
+        "grid_lat": 43.199997,
+        "grid_lon": 76.899994,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Astana",
+        "region": "North",
+        "lat": 51.1694,
+        "lon": 71.4491,
+        "population_m": 1.43,
+        "topography": "Open Steppe",
+        "heating_fuel": "Coal CHP + Gas Conversion",
+        "elevation_m": 356.0,
+        "grid_lat": 51.199997,
+        "grid_lon": 71.40001,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Shymkent",
+        "region": "South",
+        "lat": 42.3417,
+        "lon": 69.5901,
+        "population_m": 1.22,
+        "topography": "Semi-Arid Plain",
+        "heating_fuel": "Natural Gas + Dust",
+        "elevation_m": 548.0,
+        "grid_lat": 42.300003,
+        "grid_lon": 69.600006,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Karaganda",
+        "region": "Central",
+        "lat": 49.8047,
+        "lon": 73.1094,
+        "population_m": 0.52,
+        "topography": "Coal Basin Steppe",
+        "heating_fuel": "Heavy Coal CHP & Industry",
+        "elevation_m": 547.0,
+        "grid_lat": 49.800003,
+        "grid_lon": 73.100006,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Ust-Kamenogorsk",
+        "region": "East",
+        "lat": 49.9483,
+        "lon": 82.6289,
+        "population_m": 0.35,
+        "topography": "River Valley",
+        "heating_fuel": "Coal CHP + Metallurgy",
+        "elevation_m": 288.0,
+        "grid_lat": 49.90001,
+        "grid_lon": 82.600006,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Aktobe",
+        "region": "West",
+        "lat": 50.2839,
+        "lon": 57.167,
+        "population_m": 0.56,
+        "topography": "Western Steppe",
+        "heating_fuel": "Gas + Industrial",
+        "elevation_m": 221.0,
+        "grid_lat": 50.300003,
+        "grid_lon": 57.199997,
+        "raw_rows": 26304
+      }
+    ]
+  },
+  "weather_raw": {
+    "source": "Open-Meteo Weather Archive (ERA5)",
+    "raw_rows": 157824,
+    "raw_columns": [
+      "timestamp_utc",
+      "temperature_2m",
+      "relative_humidity_2m",
+      "dew_point_2m",
+      "precipitation",
+      "snowfall",
+      "surface_pressure",
+      "cloud_cover",
+      "wind_speed_10m",
+      "wind_direction_10m",
+      "shortwave_radiation",
+      "city",
+      "elevation_m"
+    ],
+    "duplicate_city_timestamp_rows": 0,
+    "missing_values_by_column": {},
+    "city_metadata": [
+      {
+        "city": "Almaty",
+        "region": "South-East",
+        "lat": 43.2389,
+        "lon": 76.8897,
+        "population_m": 2.23,
+        "topography": "Mountain Basin",
+        "heating_fuel": "Coal CHP + Private Coal/Gas",
+        "elevation_m": 817.0,
+        "grid_lat": 43.26889,
+        "grid_lon": 76.95067,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Astana",
+        "region": "North",
+        "lat": 51.1694,
+        "lon": 71.4491,
+        "population_m": 1.43,
+        "topography": "Open Steppe",
+        "heating_fuel": "Coal CHP + Gas Conversion",
+        "elevation_m": 356.0,
+        "grid_lat": 51.142353,
+        "grid_lon": 71.41831,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Shymkent",
+        "region": "South",
+        "lat": 42.3417,
+        "lon": 69.5901,
+        "population_m": 1.22,
+        "topography": "Semi-Arid Plain",
+        "heating_fuel": "Natural Gas + Dust",
+        "elevation_m": 548.0,
+        "grid_lat": 42.355007,
+        "grid_lon": 69.54545,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Karaganda",
+        "region": "Central",
+        "lat": 49.8047,
+        "lon": 73.1094,
+        "population_m": 0.52,
+        "topography": "Coal Basin Steppe",
+        "heating_fuel": "Heavy Coal CHP & Industry",
+        "elevation_m": 547.0,
+        "grid_lat": 49.806675,
+        "grid_lon": 73.125,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Ust-Kamenogorsk",
+        "region": "East",
+        "lat": 49.9483,
+        "lon": 82.6289,
+        "population_m": 0.35,
+        "topography": "River Valley",
+        "heating_fuel": "Coal CHP + Metallurgy",
+        "elevation_m": 288.0,
+        "grid_lat": 49.947273,
+        "grid_lon": 82.63066,
+        "raw_rows": 26304
+      },
+      {
+        "city": "Aktobe",
+        "region": "West",
+        "lat": 50.2839,
+        "lon": 57.167,
+        "population_m": 0.56,
+        "topography": "Western Steppe",
+        "heating_fuel": "Gas + Industrial",
+        "elevation_m": 221.0,
+        "grid_lat": 50.22847,
+        "grid_lon": 57.157894,
+        "raw_rows": 26304
+      }
+    ]
+  },
+  "world_bank_raw": {
+    "raw_records": 480,
+    "missing_values_total": 39,
+    "missing_pct_total": 8.12,
+    "missing_by_indicator": {
+      "coal_electricity_pct": {
+        "missing": 3,
+        "total": 96,
+        "pct_missing": 3.1
+      },
+      "gdp_per_capita_usd": {
+        "missing": 0,
+        "total": 96,
+        "pct_missing": 0.0
+      },
+      "pm25_annual_exposure_ugm3": {
+        "missing": 12,
+        "total": 96,
+        "pct_missing": 12.5
+      },
+      "renewable_energy_pct": {
+        "missing": 24,
+        "total": 96,
+        "pct_missing": 25.0
+      },
+      "urban_population_pct": {
+        "missing": 0,
+        "total": 96,
+        "pct_missing": 0.0
+      }
+    },
+    "handling_strategy": "Retained exact nulls in the country-year panel (no fabricated imputation for unpublished 2023-2025 World Bank macro indicators) and built a provenance-tracked latest-available benchmark table."
+  },
+  "merge_audit": {
+    "both": 157824,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "cleaning_actions": {
+    "negative_concentrations_clipped": {},
+    "pm25_gt_pm10_physical_violations_fixed": 6,
+    "missing_values_before_interpolation": 0,
+    "missing_values_after_interpolation": 0,
+    "kazakhstan_tz_shift_rows_utc6_to_utc5": 50970,
+    "partial_boundary_days_dropped_from_daily": 12,
+    "iqr_upper_fence_pm25_ugm3": 29.55,
+    "iqr_outlier_hours_retained_as_real_smog": 10093,
+    "pollution_regime_hours": {
+      "Background / Moderate": 147991,
+      "Combustion Smog": 6373,
+      "Dust Event": 3460
+    }
+  },
+  "final_outputs": {
+    "hourly_rows": 157824,
+    "hourly_cols": 47,
+    "daily_rows": 6565,
+    "daily_cols": 52,
+    "monthly_rows": 216,
+    "wb_panel_rows": 96
+  }
+}

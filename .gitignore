@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# Rebuilt by src/02_wrangle_and_clean.py (57 MB, over GitHub's 50 MB warning size)
+data/processed/kz_air_quality_hourly_clean.csv
+CHECKPOINT.md

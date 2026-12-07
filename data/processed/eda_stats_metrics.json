@@ -1,0 +1,384 @@
+{
+  "city_order_by_pm25": [
+    "Almaty",
+    "Shymkent",
+    "Karaganda",
+    "Ust-Kamenogorsk",
+    "Astana",
+    "Aktobe"
+  ],
+  "city_summary": {
+    "Almaty": {
+      "days": 1094,
+      "pm25_mean": 22.63,
+      "pm25_median": 19.46,
+      "pm25_std": 11.7,
+      "pm25_p90": 38.44,
+      "pm25_max": 86.7,
+      "pm10_mean": 33.41,
+      "so2_mean": 60.65,
+      "no2_mean": 27.69,
+      "wind_ms_mean": 1.44,
+      "temp_c_mean": 10.81,
+      "pct_over_who15": 69.93,
+      "pct_severe35": 14.08,
+      "pct_hazardous75": 0.27
+    },
+    "Shymkent": {
+      "days": 1094,
+      "pm25_mean": 15.27,
+      "pm25_median": 12.59,
+      "pm25_std": 9.2,
+      "pm25_p90": 28.43,
+      "pm25_max": 56.92,
+      "pm10_mean": 23.15,
+      "so2_mean": 21.78,
+      "no2_mean": 12.28,
+      "wind_ms_mean": 2.71,
+      "temp_c_mean": 14.55,
+      "pct_over_who15": 37.75,
+      "pct_severe35": 5.21,
+      "pct_hazardous75": 0.0
+    },
+    "Karaganda": {
+      "days": 1094,
+      "pm25_mean": 9.2,
+      "pm25_median": 8.18,
+      "pm25_std": 5.86,
+      "pm25_p90": 15.18,
+      "pm25_max": 61.7,
+      "pm10_mean": 13.52,
+      "so2_mean": 13.67,
+      "no2_mean": 6.86,
+      "wind_ms_mean": 3.94,
+      "temp_c_mean": 5.44,
+      "pct_over_who15": 10.69,
+      "pct_severe35": 0.73,
+      "pct_hazardous75": 0.0
+    },
+    "Ust-Kamenogorsk": {
+      "days": 1094,
+      "pm25_mean": 9.18,
+      "pm25_median": 8.33,
+      "pm25_std": 4.65,
+      "pm25_p90": 15.76,
+      "pm25_max": 27.34,
+      "pm10_mean": 13.32,
+      "so2_mean": 9.23,
+      "no2_mean": 5.25,
+      "wind_ms_mean": 2.93,
+      "temp_c_mean": 5.8,
+      "pct_over_who15": 11.88,
+      "pct_severe35": 0.0,
+      "pct_hazardous75": 0.0
+    },
+    "Astana": {
+      "days": 1094,
+      "pm25_mean": 8.78,
+      "pm25_median": 7.92,
+      "pm25_std": 5.13,
+      "pm25_p90": 14.81,
+      "pm25_max": 49.87,
+      "pm10_mean": 12.76,
+      "so2_mean": 13.06,
+      "no2_mean": 7.47,
+      "wind_ms_mean": 3.79,
+      "temp_c_mean": 5.19,
+      "pct_over_who15": 9.23,
+      "pct_severe35": 0.27,
+      "pct_hazardous75": 0.0
+    },
+    "Aktobe": {
+      "days": 1095,
+      "pm25_mean": 8.6,
+      "pm25_median": 8.02,
+      "pm25_std": 5.23,
+      "pm25_p90": 14.35,
+      "pm25_max": 47.65,
+      "pm10_mean": 13.37,
+      "so2_mean": 6.72,
+      "no2_mean": 4.64,
+      "wind_ms_mean": 3.68,
+      "temp_c_mean": 7.17,
+      "pct_over_who15": 8.4,
+      "pct_severe35": 0.37,
+      "pct_hazardous75": 0.0
+    }
+  },
+  "pivot_city_season_pm25": {
+    "Almaty": {
+      "Winter": 35.39,
+      "Spring": 22.38,
+      "Summer": 14.35,
+      "Autumn": 18.67,
+      "Winter_to_Summer_Ratio": 2.47
+    },
+    "Shymkent": {
+      "Winter": 23.96,
+      "Spring": 13.17,
+      "Summer": 9.18,
+      "Autumn": 15.01,
+      "Winter_to_Summer_Ratio": 2.61
+    },
+    "Karaganda": {
+      "Winter": 8.88,
+      "Spring": 10.66,
+      "Summer": 9.37,
+      "Autumn": 7.88,
+      "Winter_to_Summer_Ratio": 0.95
+    },
+    "Ust-Kamenogorsk": {
+      "Winter": 10.15,
+      "Spring": 10.86,
+      "Summer": 8.71,
+      "Autumn": 7.02,
+      "Winter_to_Summer_Ratio": 1.17
+    },
+    "Astana": {
+      "Winter": 8.18,
+      "Spring": 9.51,
+      "Summer": 9.28,
+      "Autumn": 8.12,
+      "Winter_to_Summer_Ratio": 0.88
+    },
+    "Aktobe": {
+      "Winter": 6.49,
+      "Spring": 10.26,
+      "Summer": 9.91,
+      "Autumn": 7.7,
+      "Winter_to_Summer_Ratio": 0.65
+    }
+  },
+  "hypothesis_tests": {
+    "heating_vs_nonheating_pm25": {
+      "heating_mean": 14.3,
+      "heating_median": 11.09,
+      "nonheating_mean": 10.25,
+      "nonheating_median": 9.39,
+      "fold_change_mean": 1.4,
+      "welch_t": 18.64,
+      "welch_p": 1.1045466091771652e-74,
+      "mann_whitney_u": 6035308.5,
+      "mann_whitney_p": 3.2162490594627736e-17,
+      "cohens_d": 0.459
+    },
+    "heating_vs_who_exceedance_chi2": {
+      "heating_exceed_pct": 36.0,
+      "nonheating_exceed_pct": 13.2,
+      "chi2_stat": 458.65,
+      "p_value": 9.450654975017207e-102,
+      "cramers_v": 0.264
+    },
+    "city_differences_kruskal": {
+      "H_stat": 2101.19,
+      "p_value": 0.0
+    },
+    "weekday_vs_weekend_pm25": {
+      "weekday_mean": 12.26,
+      "weekend_mean": 12.32,
+      "mann_whitney_p": 0.4576
+    },
+    "almaty_vs_astana_winter": {
+      "almaty_winter_mean": 35.39,
+      "astana_winter_mean": 8.18,
+      "almaty_winter_wind_ms": 1.4,
+      "astana_winter_wind_ms": 4.42,
+      "mann_whitney_p": 6.470388168790096e-85
+    }
+  },
+  "spearman_with_pm25": {
+    "pm2_5_mean": 1.0,
+    "pm10_mean": 0.941,
+    "so2_mean": 0.605,
+    "no2_mean": 0.624,
+    "co_mean": 0.531,
+    "o3_mean": 0.07,
+    "temp_mean_c": 0.008,
+    "hdd_18c": -0.016,
+    "wind_speed_ms": -0.576,
+    "calm_hours": 0.563,
+    "rh_mean_pct": -0.054,
+    "pressure_mean_hpa": -0.391,
+    "precip_sum_mm": -0.102
+  },
+  "ols_log_pm25": {
+    "r2": 0.4555,
+    "adj_r2": 0.4545,
+    "n_obs": 6565,
+    "breusch_pagan_lm": 524.98,
+    "breusch_pagan_p": 1.0628951596278168e-104,
+    "jarque_bera_stat": 20.91,
+    "jarque_bera_p": 2.882455399090279e-05,
+    "durbin_watson": 0.736,
+    "max_vif": 4.31,
+    "vif_table": [
+      {
+        "feature": "hdd_18c",
+        "vif": 4.31
+      },
+      {
+        "feature": "wind_speed_ms",
+        "vif": 1.67
+      },
+      {
+        "feature": "rh_mean_pct",
+        "vif": 2.34
+      },
+      {
+        "feature": "pressure_anom_hpa",
+        "vif": 2.08
+      },
+      {
+        "feature": "precip_sum_mm",
+        "vif": 1.37
+      },
+      {
+        "feature": "is_heating_season",
+        "vif": 3.05
+      },
+      {
+        "feature": "is_weekend",
+        "vif": 1.0
+      },
+      {
+        "feature": "city_Almaty",
+        "vif": 2.32
+      },
+      {
+        "feature": "city_Shymkent",
+        "vif": 2.17
+      },
+      {
+        "feature": "city_Karaganda",
+        "vif": 1.67
+      },
+      {
+        "feature": "city_Ust-Kamenogorsk",
+        "vif": 1.77
+      },
+      {
+        "feature": "city_Aktobe",
+        "vif": 1.68
+      }
+    ],
+    "coefficients": [
+      {
+        "feature": "const",
+        "coef": 2.1656,
+        "se_hc3": 0.0156,
+        "t_stat": 138.753,
+        "p_value": 0.0,
+        "ci_low": 2.135,
+        "ci_high": 2.1962
+      },
+      {
+        "feature": "hdd_18c",
+        "coef": -0.0129,
+        "se_hc3": 0.0123,
+        "t_stat": -1.0495,
+        "p_value": 0.2939,
+        "ci_low": -0.0371,
+        "ci_high": 0.0112
+      },
+      {
+        "feature": "wind_speed_ms",
+        "coef": -0.2505,
+        "se_hc3": 0.0083,
+        "t_stat": -30.2908,
+        "p_value": 0.0,
+        "ci_low": -0.2667,
+        "ci_high": -0.2343
+      },
+      {
+        "feature": "rh_mean_pct",
+        "coef": 0.0345,
+        "se_hc3": 0.0082,
+        "t_stat": 4.19,
+        "p_value": 0.0,
+        "ci_low": 0.0184,
+        "ci_high": 0.0507
+      },
+      {
+        "feature": "pressure_anom_hpa",
+        "coef": -0.0141,
+        "se_hc3": 0.0089,
+        "t_stat": -1.5824,
+        "p_value": 0.1135,
+        "ci_low": -0.0316,
+        "ci_high": 0.0034
+      },
+      {
+        "feature": "precip_sum_mm",
+        "coef": 0.0027,
+        "se_hc3": 0.0068,
+        "t_stat": 0.3927,
+        "p_value": 0.6945,
+        "ci_low": -0.0106,
+        "ci_high": 0.0159
+      },
+      {
+        "feature": "is_heating_season",
+        "coef": 0.1702,
+        "se_hc3": 0.0177,
+        "t_stat": 9.5993,
+        "p_value": 0.0,
+        "ci_low": 0.1355,
+        "ci_high": 0.205
+      },
+      {
+        "feature": "is_weekend",
+        "coef": 0.0084,
+        "se_hc3": 0.0121,
+        "t_stat": 0.6975,
+        "p_value": 0.4855,
+        "ci_low": -0.0153,
+        "ci_high": 0.0321
+      },
+      {
+        "feature": "city_Almaty",
+        "coef": 0.5681,
+        "se_hc3": 0.0218,
+        "t_stat": 26.021,
+        "p_value": 0.0,
+        "ci_low": 0.5253,
+        "ci_high": 0.6109
+      },
+      {
+        "feature": "city_Shymkent",
+        "coef": 0.3636,
+        "se_hc3": 0.0207,
+        "t_stat": 17.5451,
+        "p_value": 0.0,
+        "ci_low": 0.3229,
+        "ci_high": 0.4042
+      },
+      {
+        "feature": "city_Karaganda",
+        "coef": 0.0591,
+        "se_hc3": 0.0192,
+        "t_stat": 3.0741,
+        "p_value": 0.0021,
+        "ci_low": 0.0214,
+        "ci_high": 0.0968
+      },
+      {
+        "feature": "city_Ust-Kamenogorsk",
+        "coef": -0.0648,
+        "se_hc3": 0.02,
+        "t_stat": -3.2466,
+        "p_value": 0.0012,
+        "ci_low": -0.104,
+        "ci_high": -0.0257
+      },
+      {
+        "feature": "city_Aktobe",
+        "coef": -0.0498,
+        "se_hc3": 0.021,
+        "t_stat": -2.3737,
+        "p_value": 0.0176,
+        "ci_low": -0.0908,
+        "ci_high": -0.0087
+      }
+    ]
+  }
+}

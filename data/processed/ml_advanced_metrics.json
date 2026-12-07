@@ -1,0 +1,244 @@
+{
+  "split": {
+    "train_years": "2023-2024",
+    "test_year": "2025",
+    "train_rows": 4357,
+    "test_rows": 2190
+  },
+  "test_2025_models": {
+    "Persistence_Baseline": {
+      "mae": 3.697,
+      "rmse": 5.172,
+      "r2": 0.6928,
+      "alert35_precision": 0.615,
+      "alert35_recall": 0.615,
+      "alert35_f1": 0.615,
+      "alert35_roc_auc": 0.9654
+    },
+    "Ridge_LogPM25": {
+      "mae": 3.439,
+      "rmse": 5.086,
+      "r2": 0.703,
+      "alert35_precision": 0.647,
+      "alert35_recall": 0.721,
+      "alert35_f1": 0.682,
+      "alert35_roc_auc": 0.9747
+    },
+    "HistGradientBoosting_LogPM25": {
+      "mae": 2.896,
+      "rmse": 4.067,
+      "r2": 0.8101,
+      "alert35_precision": 0.687,
+      "alert35_recall": 0.654,
+      "alert35_f1": 0.67,
+      "alert35_roc_auc": 0.9804
+    }
+  },
+  "mae_reduction_hgb_vs_persistence_pct": 21.7,
+  "rmse_reduction_hgb_vs_persistence_pct": 21.4,
+  "expanding_window_cv": [
+    {
+      "fold": 1,
+      "persist_mae": 2.185,
+      "ridge_mae": 2.274,
+      "hgb_mae": 3.123
+    },
+    {
+      "fold": 2,
+      "persist_mae": 3.432,
+      "ridge_mae": 3.674,
+      "hgb_mae": 3.322
+    },
+    {
+      "fold": 3,
+      "persist_mae": 2.808,
+      "ridge_mae": 2.983,
+      "hgb_mae": 2.441
+    },
+    {
+      "fold": 4,
+      "persist_mae": 3.592,
+      "ridge_mae": 3.279,
+      "hgb_mae": 2.919
+    }
+  ],
+  "top_10_features": [
+    {
+      "feature": "pm25_lag0",
+      "importance_mean": 0.1421,
+      "importance_std": 0.0032
+    },
+    {
+      "feature": "fcst_wind_speed_ms",
+      "importance_mean": 0.0175,
+      "importance_std": 0.0012
+    },
+    {
+      "feature": "fcst_wind_u_mean",
+      "importance_mean": 0.0152,
+      "importance_std": 0.0015
+    },
+    {
+      "feature": "fcst_calm_hours",
+      "importance_mean": 0.0144,
+      "importance_std": 0.0017
+    },
+    {
+      "feature": "fcst_cloud_mean_pct",
+      "importance_mean": 0.011,
+      "importance_std": 0.0008
+    },
+    {
+      "feature": "pm25_roll7",
+      "importance_mean": 0.0094,
+      "importance_std": 0.0007
+    },
+    {
+      "feature": "city",
+      "importance_mean": 0.008,
+      "importance_std": 0.0014
+    },
+    {
+      "feature": "sin_doy",
+      "importance_mean": 0.0062,
+      "importance_std": 0.0015
+    },
+    {
+      "feature": "fcst_temp_mean_c",
+      "importance_mean": 0.0046,
+      "importance_std": 0.0006
+    },
+    {
+      "feature": "fcst_wind_v_mean",
+      "importance_mean": 0.0043,
+      "importance_std": 0.0007
+    }
+  ],
+  "per_city_test_2025": [
+    {
+      "mae": 3.982,
+      "rmse": 5.391,
+      "r2": 0.7191,
+      "alert35_precision": 0.652,
+      "alert35_recall": 0.75,
+      "alert35_f1": 0.698,
+      "alert35_roc_auc": 0.9295,
+      "city": "Almaty",
+      "persist_mae": 4.414,
+      "mae_improvement_pct": 9.8
+    },
+    {
+      "mae": 3.582,
+      "rmse": 5.054,
+      "r2": 0.7882,
+      "alert35_precision": 0.767,
+      "alert35_recall": 0.605,
+      "alert35_f1": 0.676,
+      "alert35_roc_auc": 0.9706,
+      "city": "Shymkent",
+      "persist_mae": 4.436,
+      "mae_improvement_pct": 19.3
+    },
+    {
+      "mae": 2.606,
+      "rmse": 3.654,
+      "r2": 0.5991,
+      "alert35_precision": 0.0,
+      "alert35_recall": 0.0,
+      "alert35_f1": 0.0,
+      "alert35_roc_auc": 0.988,
+      "city": "Karaganda",
+      "persist_mae": 3.698,
+      "mae_improvement_pct": 29.5
+    },
+    {
+      "mae": 2.58,
+      "rmse": 3.48,
+      "r2": 0.504,
+      "alert35_precision": 0.0,
+      "alert35_recall": 0.0,
+      "alert35_f1": 0.0,
+      "alert35_roc_auc": 0.9863,
+      "city": "Astana",
+      "persist_mae": 3.514,
+      "mae_improvement_pct": 26.6
+    },
+    {
+      "mae": 2.37,
+      "rmse": 3.322,
+      "r2": 0.5679,
+      "alert35_precision": 0.0,
+      "alert35_recall": 0.0,
+      "alert35_f1": 0.0,
+      "alert35_roc_auc": 0.9931,
+      "city": "Aktobe",
+      "persist_mae": 3.14,
+      "mae_improvement_pct": 24.5
+    },
+    {
+      "mae": 2.256,
+      "rmse": 2.85,
+      "r2": 0.5919,
+      "alert35_precision": 0.0,
+      "alert35_recall": 0.0,
+      "alert35_f1": 0.0,
+      "alert35_roc_auc": NaN,
+      "city": "Ust-Kamenogorsk",
+      "persist_mae": 2.983,
+      "mae_improvement_pct": 24.4
+    }
+  ],
+  "validity_audit": {
+    "extreme_days_gt50_count": 8,
+    "extreme_days_mean_bias_ugm3": -18.63,
+    "normal_days_mean_bias_ugm3": -0.15
+  },
+  "isolation_forest_anomalies": {
+    "total_smog_anomaly_days": 174,
+    "pct_in_heating_season": 98.9,
+    "by_city": [
+      {
+        "city": "Aktobe",
+        "anomaly_days": 29,
+        "anom_pm25_mean": 23.4,
+        "anom_wind_mean": 1.73,
+        "anom_temp_mean": -11.1
+      },
+      {
+        "city": "Almaty",
+        "anomaly_days": 33,
+        "anom_pm25_mean": 56.8,
+        "anom_wind_mean": 1.96,
+        "anom_temp_mean": -6.6
+      },
+      {
+        "city": "Astana",
+        "anomaly_days": 28,
+        "anom_pm25_mean": 25.1,
+        "anom_wind_mean": 2.06,
+        "anom_temp_mean": -9.2
+      },
+      {
+        "city": "Karaganda",
+        "anomaly_days": 28,
+        "anom_pm25_mean": 26.5,
+        "anom_wind_mean": 2.53,
+        "anom_temp_mean": -11.2
+      },
+      {
+        "city": "Shymkent",
+        "anomaly_days": 27,
+        "anom_pm25_mean": 42.6,
+        "anom_wind_mean": 1.31,
+        "anom_temp_mean": -1.7
+      },
+      {
+        "city": "Ust-Kamenogorsk",
+        "anomaly_days": 29,
+        "anom_pm25_mean": 19.1,
+        "anom_wind_mean": 1.17,
+        "anom_temp_mean": -15.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "engine": "cwtwb 0.28.0",
+  "worksheets": [
+    "KPI - Mean PM2.5",
+    "KPI - WHO Exceedance %",
+    "KPI - Mean Coal SO2",
+    "KPI - Mean Wind Speed",
+    "City PM2.5 & WHO Burden",
+    "Monthly Winter Smog Wall",
+    "Wind Shield vs Basin Trap",
+    "Heating Season Coal SO2",
+    "24h ML Forecast vs Actual",
+    "Kazakhstan Air Quality Map",
+    "Alert Outcomes by City",
+    "KPI - Alert Recall",
+    "KPI - Alert Precision",
+    "KPI - Alerts Issued"
+  ],
+  "dashboards": [
+    {
+      "name": "1. Executive Overview \u2014 Winter Smog Trap",
+      "worksheets": [
+        "City PM2.5 & WHO Burden",
+        "KPI - Mean PM2.5",
+        "KPI - WHO Exceedance %",
+        "KPI - Mean Coal SO2",
+        "KPI - Mean Wind Speed",
+        "Monthly Winter Smog Wall",
+        "Wind Shield vs Basin Trap",
+        "Heating Season Coal SO2"
+      ]
+    },
+    {
+      "name": "2. ML Alert Simulator & Map",
+      "worksheets": [
+        "24h ML Forecast vs Actual",
+        "KPI - Alert Recall",
+        "KPI - Alert Precision",
+        "KPI - Alerts Issued",
+        "Kazakhstan Air Quality Map",
+        "Alert Outcomes by City"
+      ]
+    }
+  ],
+  "dashboard_zone_counts": {
+    "1. Executive Overview \u2014 Winter Smog Trap": 22,
+    "2. ML Alert Simulator & Map": 19
+  },
+  "dashboard_actions": [
+    "Click city bar -> filter all views",
+    "Click map city -> filter forecast & alerts"
+  ],
+  "calculated_field_issues": 0,
+  "schema_blocking_errors": [],
+  "schema_compatibility_warnings_non_blocking": [
+    "/home/homelab/.t3/projects/data-final/.venv/lib/python3.11/site-packages/cwtwb/references/empty_template.twb:3:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element 'workbook': Missing child element(s). Expected is one of ( referenced-extensions, explain-data )."
+  ]
+}
