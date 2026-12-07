@@ -109,16 +109,16 @@ def main():
     story.append(HRFlowable(width="100%", thickness=1.2, color=BLUE, spaceAfter=8))
 
     story.append(Paragraph(
-        "<b>Executive Summary:</b> Every winter, residents of Almaty and southern Kazakhstan breathe air far above World Health Organization (WHO) limits. "
+        "<b>Executive Summary:</b> In winter, modelled PM2.5 in Almaty and southern Kazakhstan is often above the World Health Organization (WHO) guideline. "
         "By combining <b>157,824 raw hourly records</b> across 6 major cities (2023–2025) from <b>3 open APIs</b> (Open-Meteo CAMS Air Quality, ECMWF ERA5 Weather, "
-        "and World Bank Open Data), we quantify why Almaty exceeds the WHO 24-hour PM2.5 guideline (15 µg/m³) on <b>69.9% of all days</b> while colder Astana exceeds it on only <b>9.2%</b>. "
-        "The evidence points to heating-season emissions trapped under calm mountain-basin air (mean wind 1.44 m/s), not commuter traffic alone (weekday vs. weekend p = 0.458). "
-        "A leakage-free 24-hour Gradient Boosting forecaster cuts error by <b>21.7%</b> vs. persistence (R² = 0.810, severe-smog ROC-AUC = 0.980).",
+        "and World Bank Open Data), we examine why Almaty exceeds the WHO 24-hour PM2.5 guideline (15 µg/m³) on <b>69.9% of all days</b> while colder Astana exceeds it on only <b>9.2%</b>. "
+        "The data is consistent with heating-season emissions under low wind (Almaty mean 1.44 m/s); a weekday vs. weekend test finds no difference (p = 0.458), but this test is weak on model data. "
+        "A 24-hour Gradient Boosting forecast, tested on held-out 2025 data, has <b>21.7%</b> lower MAE than persistence (R² = 0.810, severe-smog ROC-AUC = 0.980).",
         styles["callout"],
     ))
 
     story.append(Paragraph(
-        "<b>Why this data.</b> Winter smog in Almaty is a daily topic for residents, but city sensors are few and not open as a history. Open-Meteo gives the same hourly variables for every city, so cities can be compared fairly. "
+        "<b>Why this data.</b> Winter smog is a visible problem in Almaty. Open-Meteo gives the same hourly variables, from one method, for every city, so the cities can be compared on equal terms. "
         "<b>Research questions.</b> RQ1: Which cities carry the largest PM2.5 burden? "
         "RQ2: How much worse is the heating season? RQ3: Is winter smog driven by traffic or by heating? "
         "RQ4: Why is cold Astana cleaner than Almaty? RQ5: Can we warn the city 24 hours ahead, and how far can we trust the data?",
@@ -146,10 +146,10 @@ def main():
 
     story.append(Paragraph("2. Spatial Burden &amp; Seasonality (RQ1 &amp; RQ2)", styles["h1"]))
     story.append(Paragraph(
-        "Across 6,565 complete city-days, Kruskal-Wallis testing confirms massive inter-city divergence (H = 2,101.2, p &lt; 0.001). "
-        "Almaty suffers a mean daily PM2.5 of <b>22.63 µg/m³</b> (winter mean <b>35.39 µg/m³</b>, 2.47× summer) and mean SO2 of <b>60.65 µg/m³</b>—4.6× Astana's level. "
-        "Shymkent ranks second (15.27 µg/m³, 37.8% days &gt; WHO). Across all cities, the official heating season (Oct 15–Apr 15) lifts mean PM2.5 by <b>1.40×</b> "
-        "(14.30 vs. 10.25 µg/m³; Welch t = 18.64, Mann-Whitney p = 3.2×10<super>-17</super>, Cohen's d = 0.46) and raises WHO exceedance odds from 13.2% to 36.0% (Chi-square = 458.7, p &lt; 10<super>-101</super>, Cramér's V = 0.264). The table below is a <i>group-by</i> on city; Figure 2 is a city × month <i>pivot table</i>.",
+        "Across 6,565 complete city-days, a Kruskal-Wallis test shows that the city distributions differ (H = 2,101.2, p &lt; 0.001). "
+        "Almaty has a mean daily PM2.5 of <b>22.63 µg/m³</b> (winter mean <b>35.39 µg/m³</b>, 2.47× summer) and mean SO2 of <b>60.65 µg/m³</b>—4.6× Astana's level. "
+        "Shymkent ranks second (15.27 µg/m³, 37.8% days &gt; WHO). Across all cities, the official heating season (Oct 15–Apr 15) has <b>1.40×</b> higher mean PM2.5 "
+        "(14.30 vs. 10.25 µg/m³; Welch t = 18.64, Mann-Whitney p = 3.2×10<super>-17</super>, Cohen's d = 0.46) and the share of days above WHO rises from 13.2% to 36.0% (Chi-square = 458.7, p &lt; 10<super>-101</super>, Cramér's V = 0.264). The table below is a <i>group-by</i> on city; Figure 2 is a city × month <i>pivot table</i>.",
         styles["body"],
     ))
 
@@ -163,36 +163,36 @@ def main():
 
     # ==================== PAGE 2: CORE VISUALIZATIONS ====================
     story.append(PageBreak())
-    story.append(Paragraph("Visual Evidence: The Winter Smog Wall &amp; Coal Heating Signature", styles["h1"]))
+    story.append(Paragraph("Figures: Seasonality and Heating Season", styles["h1"]))
     story.append(Image(str(FIG_DIR / "fig01_city_pm25_overview.png"), width=W, height=6.8 * cm))
     story.append(Paragraph("Figure 1: Daily PM2.5 distribution and share of days exceeding WHO (15 µg/m³) and Severe Smog (35 µg/m³) limits.", styles["caption"]))
 
     story.append(Image(str(FIG_DIR / "fig02_monthly_seasonality_heatmap.png"), width=W, height=6.6 * cm))
-    story.append(Paragraph("Figure 2: Monthly PM2.5 heatmap showing the sharp Nov–Feb winter smog wall in Almaty and Shymkent.", styles["caption"]))
+    story.append(Paragraph("Figure 2: Monthly PM2.5 heatmap showing the Nov–Feb peak in Almaty and Shymkent.", styles["caption"]))
 
     story.append(Image(str(FIG_DIR / "fig03_heating_vs_nonheating.png"), width=W, height=6.6 * cm))
-    story.append(Paragraph("Figure 3: Heating vs. non-heating surge in PM2.5 and coal-combustion marker SO2 across all 6 cities.", styles["caption"]))
+    story.append(Paragraph("Figure 3: Heating vs. non-heating season: PM2.5 and SO2 (a coal-combustion marker) across all 6 cities.", styles["caption"]))
 
     # ==================== PAGE 3: CHEMICAL FINGERPRINT, METEOROLOGY & OLS DIAGNOSTICS ====================
     story.append(PageBreak())
-    story.append(Paragraph("3. Source Fingerprinting &amp; The Meteorology Trap (RQ3 &amp; RQ4)", styles["h1"]))
+    story.append(Paragraph("3. Sources and Weather (RQ3 &amp; RQ4)", styles["h1"]))
     story.append(Paragraph(
-        "<b>Coal Heating vs. Traffic:</b> A common municipal assumption blames rush-hour cars for winter smog. Our data does not support traffic as the main driver: "
-        "daily PM2.5 shows <b>no significant difference between weekdays (12.26 µg/m³) and weekends (12.32 µg/m³, Mann-Whitney p = 0.458)</b>. "
-        "In Almaty's winter diurnal cycle (Figure 4A), PM2.5 and SO2 surge together after 18:00 local time as coal stoves and CHP plants ramp up under nighttime thermal inversions. "
-        "Meanwhile, separating dust events reveals that Shymkent and Aktobe experience warm-season mineral dust bursts, whereas Almaty's spikes are overwhelmingly combustion smog.",
+        "<b>Coal Heating vs. Traffic:</b> If traffic were the main source, weekdays should be worse than weekends. "
+        "Daily PM2.5 shows <b>no significant difference between weekdays (12.26 µg/m³) and weekends (12.32 µg/m³, Mann-Whitney p = 0.458)</b>. "
+        "In Almaty's winter diurnal cycle (Figure 4A), PM2.5 and SO2 rise together after 18:00 local time. This is consistent with evening heating and night-time inversions, but the data does not test the mechanism. "
+        "Meanwhile, the dust/combustion tags show warm-season dust episodes in Shymkent and Aktobe, while most Almaty peaks are tagged as combustion.",
         styles["body"],
     ))
     story.append(Image(str(FIG_DIR / "fig04_diurnal_chemical_fingerprint.png"), width=W, height=6.4 * cm))
     story.append(Paragraph("Figure 4: Almaty winter diurnal buildup (adjusted for March 2024 UTC+6→UTC+5 shift) and combustion vs. dust regimes.", styles["caption"]))
 
     story.append(Paragraph(
-        "<b>The Astana Wind Shield vs. Almaty Basin Trap:</b> Astana is 5.6°C colder than Almaty on average, yet its winter PM2.5 is <b>4.3× lower</b> (8.18 vs. 35.39 µg/m³, p &lt; 0.001) "
-        "because open steppe winds average <b>3.79 m/s</b> vs. Almaty's <b>1.44 m/s</b> (Figure 5A). "
+        "<b>Astana vs. Almaty:</b> Astana is 5.6°C colder than Almaty on average, yet its winter PM2.5 is <b>4.3× lower</b> (8.18 vs. 35.39 µg/m³, p &lt; 0.001). "
+        "Its mean wind is <b>3.79 m/s</b> vs. <b>1.44 m/s</b> in Almaty, and PM2.5 falls as wind rises (Figure 5A). "
         "To quantify drivers jointly, we fit an OLS regression on log(1 + PM2.5) with city fixed effects (Adj. R² = <b>0.455</b>). "
-        "<b>Assumption Checks:</b> Initial diagnostics caught severe elevation-driven pressure collinearity (max VIF = 17.63); centering pressure per city reduced max VIF to <b>4.31</b>. "
-        "Breusch-Pagan testing confirmed heteroskedasticity (p &lt; 0.001), so we report <b>HC3 robust standard errors</b>. "
-        "Crucially, Durbin-Watson = <b>0.736</b> revealed strong daily autocorrelation—showing that static OLS is insufficient and motivating our time-series ML forecaster.",
+        "<b>Assumption Checks:</b> The first model had high pressure collinearity, caused by city elevation (max VIF = 17.63); centering pressure per city reduced max VIF to <b>4.31</b>. "
+        "A Breusch-Pagan test shows heteroskedasticity (p &lt; 0.001), so we report <b>HC3 robust standard errors</b>. "
+        "Durbin-Watson = <b>0.736</b> shows strong day-to-day autocorrelation, so OLS p-values are too optimistic; this is one reason for the time-series forecast in Section 4.",
         styles["body"],
     ))
     story.append(Image(str(FIG_DIR / "fig05_wind_temp_stagnation.png"), width=W, height=6.4 * cm))
@@ -200,7 +200,7 @@ def main():
     story.append(Paragraph(
         "<b>What these numbers do and do not show.</b> The Spearman matrix (Figure 5B) shows PM2.5 falls as wind rises (ρ = −0.58) and rises with calm hours (ρ = +0.56). "
         "It does <i>not</i> show cause, and it can mislead when cities are pooled: heating degree-days barely correlate with PM2.5 (ρ = −0.02) because the coldest cities (Astana, Karaganda) are also the windiest. "
-        "Only the group-by and the city fixed-effects OLS separate the cold effect from the wind effect. "
+        "The group-by and the OLS with city fixed effects help separate the cold effect from the wind effect. "
         "<b>Source caveat:</b> CAMS pollution values are model reanalysis (emission inventories + weather + satellite data), not street sensors. "
         "So the weekday/weekend result partly reflects the model's emission profiles; we treat it as supporting, not decisive, evidence, and rely more on the SO2 heating signal and the wind contrast.",
         styles["body"],
@@ -210,8 +210,8 @@ def main():
     story.append(PageBreak())
     story.append(Paragraph("4. Advanced Part: 24-Hour Early-Warning ML &amp; Anomaly Detection", styles["h1"]))
     story.append(Paragraph(
-        "To give city health officials actionable 24-hour lead time, we built a strict chronological forecasting pipeline: <b>Train on 2023–2024 (4,357 city-days)</b> "
-        "and evaluate on the <b>completely unseen 2025 test year (2,190 city-days)</b>, plus 4-fold expanding-window TimeSeriesSplit CV—preventing temporal data leakage. "
+        "To test whether a 24-hour warning is possible, we split the data by time: <b>Train on 2023–2024 (4,357 city-days)</b> "
+        "and test on the <b>held-out 2025 year (2,190 city-days)</b>, plus 4-fold expanding-window TimeSeriesSplit CV, so no future data enters training. "
         "We compare a Persistence Baseline (tomorrow = today), Regularized Linear Ridge (log-PM2.5), and non-linear <b>HistGradientBoostingRegressor</b> using lagged air quality plus next-day weather. Next-day weather comes from ERA5 reanalysis, so this is a <i>perfect-weather-forecast</i> assumption; with real ECMWF forecasts, skill will be lower.",
         styles["body"],
     ))
@@ -231,8 +231,8 @@ def main():
     story.append(Paragraph(
         f"HistGradientBoosting cuts MAE by <b>{ml['mae_reduction_hgb_vs_persistence_pct']}%</b> and RMSE by <b>{ml['rmse_reduction_hgb_vs_persistence_pct']}%</b> vs. persistence "
         f"(R² = <b>{m_hgb['r2']:.3f}</b>, Severe-Smog ROC-AUC = <b>{m_hgb['alert35_roc_auc']:.3f}</b>; in Almaty alone, Recall = <b>75.0%</b>, F1 = <b>0.698</b>). "
-        "Permutation importance confirms that today's PM2.5, next-day forecast wind speed, wind U-vector, calm hours, and cloud cover dominate next-day smog. "
-        "In parallel, per-city <b>Isolation Forest</b> anomaly detection flagged <b>174 extreme compound smog days</b> (98.9% inside the heating season; Almaty's 33 anomaly days averaged 56.8 µg/m³ at -6.6°C).",
+        "Permutation importance ranks today's PM2.5, next-day wind speed, wind U-vector, calm hours and cloud cover as the most important inputs. "
+        "In parallel, per-city <b>Isolation Forest</b> anomaly detection flagged <b>174 unusual days</b> (98.9% inside the heating season; Almaty's 33 anomaly days averaged 56.8 µg/m³ at -6.6°C).",
         styles["body"],
     ))
 
@@ -240,18 +240,18 @@ def main():
     story.append(Paragraph("Figure 6: Held-out 2025 model error comparison and permutation feature importance.", styles["caption"]))
 
     story.append(Image(str(FIG_DIR / "fig09_forecast_almaty_2025.png"), width=W, height=5.8 * cm))
-    story.append(Paragraph("Figure 7: Almaty 2025 actual vs. 24-hour HGB forecast and Isolation Forest compound smog anomalies.", styles["caption"]))
+    story.append(Paragraph("Figure 7: Almaty 2025 actual vs. 24-hour HGB forecast and Isolation Forest anomalies.", styles["caption"]))
 
     # ==================== PAGE 5: VALIDITY, GLOBAL BENCHMARK, RECOMMENDATIONS & CITATIONS ====================
     story.append(PageBreak())
     story.append(Paragraph("5. Validity Audit, Limitations &amp; Global Context (RQ5)", styles["h1"]))
     story.append(Paragraph(
-        "<b>What the Data Does and Does Not Show (Critical Limitations):</b> "
-        "(1) <i>Grid-cell smoothing:</i> Open-Meteo CAMS/ERA5 provides ~10–40 km atmospheric reanalysis grids. While ideal for consistent multi-city meteorological modeling, "
-        "it smooths hyper-local street canyons and metallurgical stack plumes (explaining why Ust-Kamenogorsk shows 9.18 µg/m³ in CAMS vs. higher readings on local Kazhydromet sensors). "
-        "(2) <i>Forecast tail conservatism:</i> Our validity audit (Figure 8A) reveals a mean bias of <b>-18.63 µg/m³</b> on rare extreme days (&gt;50 µg/m³, n = 8 in 2025) vs. -0.15 µg/m³ on normal days. "
-        "Therefore, operational health alerts should trigger at a lower predicted threshold (~28 µg/m³) to protect recall. "
-        "(3) <i>Observational causality:</i> Correlations and OLS confirm strong heating/wind associations, not a controlled policy experiment.",
+        "<b>Limitations:</b> "
+        "(1) <i>Grid-cell smoothing:</i> CAMS/ERA5 values are ~10–40 km grid averages from a model, not sensor readings. "
+        "They cannot show street-level or stack-plume peaks, for example near industry in Ust-Kamenogorsk (9.18 µg/m³ in CAMS). "
+        "(2) <i>Under-prediction of extreme days:</i> the model has a mean bias of <b>-18.63 µg/m³</b> on rare extreme days (&gt;50 µg/m³, n = 8 in 2025) vs. -0.15 µg/m³ on normal days (Figure 8A; n = 8 is small). "
+        "A lower alert threshold compensates: in Almaty, 28 µg/m³ gives recall 93.3% (vs. 75.0% at 35) but precision 46.7% (vs. 65.2%). "
+        "(3) <i>Observational causality:</i> correlations and OLS show associations, not causes.",
         styles["body"],
     ))
 
@@ -259,14 +259,14 @@ def main():
     story.append(Paragraph("Figure 8: Validity audit (predicted vs. actual tail bias) and per-city 2025 MAE reduction over persistence.", styles["caption"]))
 
     story.append(Image(str(FIG_DIR / "fig07_world_bank_benchmark.png"), width=13.5 * cm, height=5.6 * cm))
-    story.append(Paragraph("Figure 9: World Bank international benchmark — Kazakhstan's coal-heavy power mix vs. European peers.", styles["caption"]))
+    story.append(Paragraph("Figure 9: World Bank international benchmark — Kazakhstan vs. 5 other countries (PM2.5 exposure and coal share of electricity).", styles["caption"]))
 
-    story.append(Paragraph("6. Actionable Recommendations for City Akimats", styles["h1"]))
+    story.append(Paragraph("6. Recommendations for City Akimats", styles["h1"]))
     recs = [
-        "<b>1. Accelerate Coal-to-Gas Conversion in Mountain Basins First:</b> Prioritize Almaty's CHP-2/CHP-3 and suburban private coal stoves over flat steppe cities, because Almaty's 1.44 m/s basin winds cannot disperse coal SO2 and PM2.5.",
-        "<b>2. Deploy Automated 24-Hour Smog Alerts Using Forecast Wind + Calm Hours:</b> Integrate our HistGradientBoosting model (ROC-AUC 0.980) with ECMWF weather forecasts to issue school/outdoor-activity advisories 24 hours before calm winter inversions.",
-        "<b>3. Separate Dust vs. Combustion Policy by Region:</b> Target heating emissions in Almaty/Karaganda/Ust-Kamenogorsk, while adding green-belt dust suppression in Shymkent and Aktobe.",
-        "<b>4. Pair Satellite Reanalysis with Open Ground Sensors:</b> Calibrate CAMS forecasts against Kazhydromet/AirKaz street monitors to correct extreme-tail underestimation.",
+        "<b>1. Start heating-emission cuts in Almaty:</b> it has the highest heating-season SO2 (84.6 µg/m³) and the lowest wind (1.44 m/s), and low wind is linked with higher PM2.5. The data cannot rank individual sources (power plants vs. home stoves).",
+        "<b>2. Pilot a 24-hour smog alert:</b> run the model with real ECMWF weather forecasts for one winter and measure its skill before public use. Choose the threshold as a policy trade-off (recall vs. false alarms).",
+        "<b>3. Treat dust and combustion separately:</b> warm-season dust episodes in Shymkent and Aktobe will not respond to heating policy.",
+        "<b>4. Validate with ground sensors:</b> compare CAMS with Kazhydromet/AirKaz monitors, mainly on extreme days, where the model under-predicts.",
     ]
     for r in recs:
         story.append(Paragraph(f"• {r}", styles["bullet"]))
